@@ -1,0 +1,20 @@
+# Local stack: your app + a locally-run model, brought up with one command.
+#
+#   docker compose up --build
+#
+# Compose starts a Docker Model Runner for `llm`, then injects the endpoint and
+# model name into the `api` service as LLM_URL and LLM_MODEL. The app reads
+# those (see app/main.py). No hardcoded URLs, no separate model setup step.
+
+services:
+  api:
+    build: ./app
+    ports:
+      - "8000:8000"
+    models:
+      - llm          # grants access; Compose injects LLM_URL + LLM_MODEL
+
+# Top-level models block: declares the model like a volume or a network.
+models:
+  llm:
+    model: ai/llama3.2:1B-Q8_0   # small on purpose — see the README note
